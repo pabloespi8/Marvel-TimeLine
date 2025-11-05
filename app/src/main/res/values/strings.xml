@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">MarvelTimeline</string>
+    <string name="timeline">Timeline</string>
+    <string name="about">Acerca de</string>
+    <string name="search_hint">Buscar por título, año o personaje...</string>
+    <string name="no_results">No se encontraron resultados</string>
+    <string name="error_loading">Error al cargar datos</string>
+</resources>

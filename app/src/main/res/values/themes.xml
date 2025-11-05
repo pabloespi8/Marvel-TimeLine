@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores Marvel -->
+    <color name="marvel_red">#EC1C24</color>
+    <color name="marvel_dark_red">#B71C1C</color>
+    <color name="marvel_black">#1A1A1A</color>
+    <color name="marvel_white">#FFFFFF</color>
+    <color name="marvel_gray">#202020</color>
+    <color name="marvel_light_gray">#303030</color>
+    <color name="marvel_dark_gray">#121212</color>
+
+    <!-- Tema principal -->
+    <style name="Theme.MarvelTimeline" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Colores primarios -->
+        <item name="android:colorPrimary">@color/marvel_red</item>
+        <item name="android:colorPrimaryDark">@color/marvel_dark_red</item>
+        <item name="android:colorAccent">@color/marvel_red</item>
+
+        <!-- Status bar y Navigation bar -->
+        <item name="android:statusBarColor">@color/marvel_red</item>
+        <item name="android:navigationBarColor">@color/marvel_red</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Fondo y texto -->
+        <item name="android:colorBackground">@color/marvel_white</item>
+        <item name="android:textColorPrimary">@color/marvel_black</item>
+        <item name="android:textColorSecondary">@color/marvel_gray</item>
+    </style>
+
+    <!-- Tema de Splash Screen (Android 12+) -->
+    <style name="Theme.App.Starting" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@color/marvel_red</item>
+        <item name="android:statusBarColor">@color/marvel_red</item>
+        <item name="android:navigationBarColor">@color/marvel_red</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="postSplashScreenTheme">@style/Theme.MarvelTimeline</item>
+    </style>
+
+    <!-- Tema de AppBar -->
+    <style name="AppBarTheme">
+        <item name="android:background">@color/marvel_red</item>
+        <item name="android:textColorPrimary">@color/marvel_white</item>
+    </style>
+
+    <!-- Tema para Buttons -->
+    <style name="ButtonTheme">
+        <item name="android:background">@color/marvel_red</item>
+        <item name="android:textColor">@color/marvel_white</item>
+    </style>
+
+</resources>

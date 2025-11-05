@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores Marvel -->
+    <color name="marvel_red_dark">#B71C1C</color>
+
+    <!-- Colores adicionales para tema -->
+    <color name="marvel_surface">#1E1E1E</color>
+    <color name="marvel_surface_variant">#2C2C2C</color>
+</resources>
