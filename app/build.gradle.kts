@@ -80,6 +80,10 @@ android {
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.bundles.compose)
+    implementation(libs.androidx.foundation)
+    implementation(libs.androidx.junit.ktx)
+    implementation(libs.androidx.ui.text)
+    implementation(libs.androidx.animation.core)
     debugImplementation(libs.compose.ui.tooling)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
@@ -94,5 +98,9 @@ dependencies {
     implementation(libs.core.splashscreen)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.gson)
+    testImplementation(kotlin("test"))
+
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.ui)
 
 }

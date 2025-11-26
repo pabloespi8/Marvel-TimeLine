@@ -7,6 +7,8 @@ import com.example.marveltimeline.domain.model.Marathon
 import com.example.marveltimeline.domain.model.MediaType
 import com.example.marveltimeline.domain.model.Movie
 import com.example.marveltimeline.domain.model.Saga
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlin.collections.emptyList
 
 
@@ -27,7 +29,10 @@ data class MovieEntity(
     val marathon: Marathon = Marathon.NONE,
     val infinityGems: List<InfinityGem> = emptyList(), // Gemas que aparecen en la película
     val isOneShot: Boolean = false,
-    val isSpecial: Boolean = false
+    val isSpecial: Boolean = false,
+    val isAlternateUniverse: Boolean = false,
+    val hasExternalConnections: Boolean = false,
+    val externalConnectionsJson: String = "" // Guardar como JSON
 ) {
     fun toDomainModel(): Movie = Movie(
         id = id,
@@ -40,6 +45,32 @@ data class MovieEntity(
         imageUrl = imageUrl,
         duration = duration,
         rating = rating,
-        characters = emptyList()
+        characters = emptyList(),
+        saga = saga,
+        marathon = marathon,
+        infinityGems = infinityGems,
+        isOneShot = isOneShot,
+        isSpecial = isSpecial,
+        alternateUniverse = isAlternateUniverse,
+        hasExternalConnections = hasExternalConnections,
+        externalConnections = parseExternalConnections(externalConnectionsJson)
     )
+
+    private fun parseExternalConnections(json: String): Map<String, List<String>> {
+        if (json.isEmpty()) {
+            return emptyMap()
+        }
+
+        return try {
+            val result: Map<String, List<String>> = Gson().fromJson(
+                json,
+                object : TypeToken<Map<String, List<String>>>() {}.type
+            )
+            result
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
+
+
 }

@@ -15,7 +15,6 @@
         <activity
             android:name="com.example.marveltimeline.MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.App.Starting"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
             <intent-filter>

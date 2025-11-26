@@ -3,9 +3,7 @@ package com.example.marveltimeline.ui.theme
 import androidx.compose.ui.graphics.Color
 // Colores primarios de Marvel
 val MarvelRed = Color(0xFFEC1D24)
-val MarvelRedDark = Color(0xFFB71C1C)
 val MarvelWhite = Color(0xFFFFFFFF)
-val MarvelBlack = Color(0xFF000000)
 val MarvelGray = Color(0xFF202020)
 
 // Paleta Light

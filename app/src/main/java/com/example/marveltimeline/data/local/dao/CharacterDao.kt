@@ -2,7 +2,6 @@ package com.example.marveltimeline.data.local.dao
 
 import androidx.room.*
 import com.example.marveltimeline.data.local.entities.CharacterEntity
-import com.example.marveltimeline.data.local.entities.MovieEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -17,6 +16,8 @@ interface CharacterDao {
     suspend fun insertCharacters(characters: List<CharacterEntity>)
     @Delete
     suspend fun deleteCharacter(character: CharacterEntity)
-    @Query("DELETE FROM characters")
-    suspend fun deleteAllCharacters()
+// --Commented out by Inspection START (05/11/2025 12:17):
+//    @Query("DELETE FROM characters")
+//    suspend fun deleteAllCharacters()
+// --Commented out by Inspection STOP (05/11/2025 12:17)
 }

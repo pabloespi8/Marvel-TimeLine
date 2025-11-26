@@ -6,6 +6,8 @@ import com.example.marveltimeline.domain.model.Movie
 import com.example.marveltimeline.domain.usecase.GetAllMoviesUseCase
 import com.example.marveltimeline.domain.usecase.SearchMoviesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,7 +26,6 @@ class TimelineViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
-    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
     private val _uiState = MutableStateFlow<TimelineUiState>(TimelineUiState.Loading)
     val uiState: StateFlow<TimelineUiState> = _uiState.asStateFlow()
@@ -33,6 +34,7 @@ class TimelineViewModel @Inject constructor(
         loadMovies()
     }
 
+    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     private fun loadMovies() {
         viewModelScope.launch {
             _searchQuery
@@ -58,14 +60,6 @@ class TimelineViewModel @Inject constructor(
                     }
                 }
         }
-    }
-
-    fun onSearchQueryChanged(query: String) {
-        _searchQuery.value = query
-    }
-
-    fun clearSearch() {
-        _searchQuery.value = ""
     }
 }
 

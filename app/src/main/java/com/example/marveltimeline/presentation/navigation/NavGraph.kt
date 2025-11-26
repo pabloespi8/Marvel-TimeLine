@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.toRoute
 import com.example.marveltimeline.presentation.screens.about.AboutScreen
 import com.example.marveltimeline.presentation.screens.details.DetailsScreen
 import com.example.marveltimeline.presentation.screens.guide.GuideScreen
@@ -48,17 +47,12 @@ fun NavGraph(
             TimelineScreen(
                 onNavigateToDetails = { movieId ->
                     navController.navigate(Screen.Details(movieId))
-                },
-                onNavigateBack = {
-                    navController.popBackStack()
                 }
             )
         }
 
         composable<Screen.Details> { backStackEntry ->
-            val details: Screen.Details = backStackEntry.toRoute()
             DetailsScreen(
-                movieId = details.movieId,
                 onNavigateBack = {
                     navController.popBackStack()
                 }

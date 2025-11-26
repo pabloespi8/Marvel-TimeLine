@@ -11,5 +11,13 @@ data class Movie(
     val imageUrl: String?,
     val duration: Int?,
     val rating: Float?,
-    val characters: List<Character>
+    val characters: List<Character>,
+    val saga: Saga = Saga.INFINITY_SAGA,
+    val marathon: Marathon = Marathon.NONE,
+    val infinityGems: List<InfinityGem> = emptyList(),
+    val isOneShot: Boolean = false,
+    val isSpecial: Boolean = false,
+    val alternateUniverse: Boolean = false,
+    val hasExternalConnections: Boolean = false,
+    val externalConnections: Map<String, List<String>> = emptyMap()
 )

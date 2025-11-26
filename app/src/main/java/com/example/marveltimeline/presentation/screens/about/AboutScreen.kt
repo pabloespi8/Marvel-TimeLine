@@ -13,8 +13,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
+import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -111,25 +112,7 @@ fun AboutScreen(
                         textAlign = TextAlign.Justify
                     )
 
-                    Divider()
-
-                    Text(
-                        text = "Funcionalidades",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Text(
-                        text = "• Timeline cronológico completo del UCM\n" +
-                                "• Búsqueda por título, año y personajes\n" +
-                                "• Información detallada de cada obra\n" +
-                                "• Interfaz moderna con Material Design 3\n" +
-                                "• Modo oscuro y claro automático",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Divider()
+                    HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)
 
                     Text(
                         text = "Tecnologías Utilizadas",

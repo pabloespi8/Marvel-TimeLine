@@ -15,7 +15,7 @@ import com.example.marveltimeline.data.local.entities.MovieCharacterCrossRef
         CharacterEntity::class,
         MovieCharacterCrossRef::class
     ],
-    version = 2,
+    version = 4,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
